@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI Mockup - Dhaka Bank Go Plus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --db-blue: #0054A6;
+            --db-accent: #0054A6; 
+            --db-bg: #F8FAFC;
+            --db-border: #E5E7EB;
+            --db-light-blue: #eef6ff;
+            /* Relative Scaling Base - optimized for desktop height */
+            font-size: 1.15vh; 
+        }
+
+        /* Aspect ratio fallback for non-standard screens */
+        @media (max-aspect-ratio: 1/1) { :root { font-size: 1vw; } }
+
+        body {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow: hidden;
+        }
+
+        .presentation-canvas {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #fdfdfd 0%, #ffffff 100%);
+        }
+
+        /* --- Canvas Branding Headers/Footers --- */
+        .canvas-header {
+            position: absolute;
+            top: 4rem;
+            right: 6rem;
+            text-align: right;
+            border-right: 0.5rem solid var(--db-blue);
+            padding-right: 2rem;
+        }
+        .canvas-header h1 { font-size: 2.4rem; font-weight: 800; color: #0f172a; margin: 0; letter-spacing: -0.05rem; }
+        .canvas-header p { font-size: 1.5rem; font-weight: 600; color: var(--db-blue); margin: 0.3rem 0; }
+
+        .canvas-footer {
+            position: absolute;
+            bottom: 4rem;
+            right: 6rem;
+            text-align: right;
+        }
+        .canvas-footer p { font-size: 1.1rem; color: #64748b; margin: 0.2rem 0; font-weight: 500; }
+        .canvas-footer .name { font-size: 1.4rem; font-weight: 800; color: #0f172a; margin-bottom: 0.4rem; }
+
+        /* --- Smartphone Frame --- */
+        .phone-frame {
+            width: 32rem;
+            height: 68rem;
+            background: white;
+            border-radius: 4.5rem;
+            box-shadow: 0 5rem 12rem -3rem rgba(0, 84, 166, 0.18);
+            border: 0.9rem solid #1e293b;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            z-index: 20;
+        }
+
+        /* --- App Components --- */
+        .status-bar { height: 2.8rem; background: var(--db-blue); color: white; display: flex; justify-content: space-between; align-items: center; padding: 0 2.2rem; font-size: 1rem; font-weight: 700; }
+        
+        .app-header { background-color: var(--db-blue); color: white; padding: 1.2rem 2rem 1.6rem 2rem; display: flex; align-items: center; gap: 1.4rem; }
+        .header-title { font-size: 1.7rem; font-weight: 800; flex: 1; letter-spacing: -0.03rem; }
+
+        .tabs-container { display: flex; background: white; border-bottom: 0.2rem solid #F1F5F9; }
+        .tab-item { flex: 1; text-align: center; padding: 1.4rem 0; font-size: 1.2rem; font-weight: 700; color: #94A3B8; cursor: pointer; }
+        .tab-item.active { color: var(--db-blue); border-bottom: 0.35rem solid var(--db-blue); }
+
+        .profile-hero { padding: 1.4rem; display: flex; justify-content: center; background: #fff; }
+        .current-profile-pill { padding: 0.7rem 1.8rem; background: var(--db-blue); color: white; border-radius: 3rem; font-size: 1.1rem; font-weight: 800; display: flex; align-items: center; gap: 0.8rem; }
+        .current-profile-pill .badge { background: white; color: var(--db-blue); padding: 0.15rem 0.7rem; border-radius: 0.5rem; font-size: 0.85rem; text-transform: uppercase; font-weight: 900; }
+
+        .table-head { display: flex; padding: 1rem 2rem; background: #F8FAFC; border-bottom: 0.1rem solid #E2E8F0; font-size: 0.95rem; font-weight: 800; color: #64748B; text-transform: uppercase; }
+        .row-item { display: flex; padding: 1.5rem 2rem; border-bottom: 0.1rem solid #F1F5F9; align-items: center; background: #fff; }
+        
+        .channel-info { width: 40%; }
+        .channel-name { font-size: 1.25rem; font-weight: 800; color: #0F172A; }
+        .limit-values { width: 60%; display: flex; justify-content: space-between; }
+        .val-group { text-align: right; width: 48%; }
+        .val-main { display: block; font-size: 1.4rem; font-weight: 800; color: var(--db-blue); margin-bottom: 0.3rem; }
+        .val-sub { display: block; font-size: 1rem; font-weight: 700; color: #94A3B8; }
+        .divider { height: 0.1rem; background: #F1F5F9; width: 100%; margin: 0.4rem 0; }
+
+        .upgrade-cta { margin: 1.4rem 2rem; padding: 1.6rem; background: linear-gradient(135deg, #fff 0%, #f4f9ff 100%); border: 0.15rem dashed #cbd5e1; border-radius: 1.4rem; text-align: center; cursor: pointer; }
+        .upgrade-btn { display: inline-flex; align-items: center; gap: 0.8rem; margin-top: 1rem; padding: 1rem 1.8rem; background: var(--db-blue); color: white; font-size: 1.1rem; font-weight: 800; border-radius: 1rem; text-transform: uppercase; box-shadow: 0 1rem 2rem rgba(0, 84, 166, 0.1); }
+
+        /* --- Annotation Labeling System --- */
+        .annotation {
+            position: absolute;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            transition: all 0.4s ease;
+            z-index: 10;
+        }
+        .annotation-marker {
+            width: 2.8rem;
+            height: 2.8rem;
+            background: var(--db-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            box-shadow: 0 0.5rem 1.5rem rgba(0, 84, 166, 0.3);
+            flex-shrink: 0;
+            border: 0.3rem solid white;
+        }
+        .annotation-line { height: 0.2rem; background: #e2e8f0; margin-top: 1.4rem; position: relative; }
+        .annotation-content {
+            background: white;
+            padding: 1.2rem 1.6rem;
+            border-radius: 1.2rem;
+            box-shadow: 0 2rem 4rem rgba(0,0,0,0.06);
+            border: 0.1rem solid #f1f5f9;
+            width: 20rem;
+        }
+        .annotation-content b { display: block; color: var(--db-blue); font-size: 1.1rem; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .annotation-content p { margin: 0; font-size: 1rem; color: #64748b; line-height: 1.4; font-weight: 500; }
+
+        /* Overlays / Screens */
+        .bottom-nav { background: white; border-top: 0.1rem solid #F1F5F9; display: flex; justify-content: space-around; padding: 1.2rem 0 3.5rem 0; position: absolute; bottom: 0; width: 100%; z-index: 30; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: #94A3B8; }
+        .nav-item.active { color: var(--db-blue); }
+        .nav-label { font-size: 0.95rem; font-weight: 800; }
+
+        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; z-index: 50; opacity: 0; transition: opacity 0.3s; }
+        .bottom-sheet { position: absolute; bottom: -100%; left: 0; width: 100%; background: white; border-top-left-radius: 3.5rem; border-top-right-radius: 3.5rem; max-height: 88%; z-index: 60; transition: bottom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1); display: flex; flex-direction: column; }
+        .overlay.show { display: block; opacity: 1; }
+        .bottom-sheet.show { bottom: 0; }
+        .tier-item { padding: 1.8rem; border-radius: 1.8rem; border: 0.15rem solid #F1F5F9; margin-bottom: 1.8rem; background: white; }
+        .tier-item.current { border-color: var(--db-blue); background: #f8fbff; }
+        .details-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1rem; padding: 0.9rem 0; border-bottom: 0.1rem solid #F1F5F9; }
+        .details-header { font-size: 0.85rem; font-weight: 800; color: #94A3B8; text-transform: uppercase; }
+
+        .full-page-view { position: absolute; top: 0; left: 100%; width: 100%; height: 100%; background: white; z-index: 100; transition: left 0.5s cubic-bezier(0.175, 0.885, 0.32, 1); }
+        .full-page-view.show { left: 0; }
+
+        .face-verify-container { width: 11rem; height: 11rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 0.4rem solid var(--db-blue); position: relative; margin: 1.5rem 0; }
+        .face-pulse { position: absolute; width: 100%; height: 100%; border: 0.2rem solid var(--db-blue); border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+
+        .scroll-content { flex: 1; overflow-y: auto; padding-bottom: 10rem; scrollbar-width: none; }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-canvas">
+        
+        <!-- Header Branding -->
+        <div class="canvas-header">
+            <h1>Dhaka Bank GO Plus App</h1>
+            <p>UI Mockup Presentation</p>
+            <p style="color: #64748b; font-size: 1.3rem;">New Feature: Show Transaction Limit</p>
+        </div>
+
+        <!-- Annotation Layer -->
+        <div id="labelsLayer" class="absolute inset-0 pointer-events-none">
+            <!-- Dynamically populated numbered labels -->
+        </div>
+
+        <!-- Mobile Device -->
+        <div class="phone-frame">
+            <div id="overlay" class="overlay" onclick="toggleCatalog(false)"></div>
+            
+            <div id="bottomSheet" class="bottom-sheet">
+                <div class="p-8 border-b border-slate-100 flex justify-between items-center bg-white rounded-t-[3.5rem] sticky top-0 z-10">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-800">Profile Catalog</h2>
+                        <p class="text-slate-500 text-[1rem] font-bold uppercase tracking-wider">Plan Detailed Comparison</p>
+                    </div>
+                    <button onclick="toggleCatalog(false)" class="p-3 bg-slate-50 rounded-full">
+                        <svg width="2.2rem" height="2.2rem" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="3"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <div class="overflow-y-auto p-6 flex-1 bg-slate-50" id="catalog-list"></div>
+            </div>
+
+            <!-- Security Flow Page -->
+            <div id="verifyPage" class="full-page-view flex flex-col">
+                <div class="app-header">
+                    <button onclick="toggleVerify(false)"><svg width="2.2rem" height="2.2rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m15 18-6-6 6-6"/></svg></button>
+                    <span class="header-title">Security Check</span>
+                </div>
+                <div class="p-8 flex-1 flex flex-col" id="ui-verify-body">
+                    
+                    <!-- Transition Comparison Info -->
+                    <div class="mb-8 flex justify-between items-center bg-slate-50 p-6 rounded-3xl border border-slate-100">
+                        <div class="text-left">
+                            <p class="text-[0.9rem] font-bold text-slate-400 uppercase tracking-tight">Current</p>
+                            <p class="text-[1.3rem] font-black text-slate-800">SILVER</p>
+                        </div>
+                        <svg width="2rem" height="2rem" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        <div class="text-right">
+                            <p class="text-[0.9rem] font-bold text-slate-400 uppercase tracking-tight">Target</p>
+                            <p id="targetProfileTitle" class="text-[1.3rem] font-black text-blue-600">GOLD</p>
+                        </div>
+                    </div>
+
+                    <!-- Centered Verification Box -->
+                    <div class="bg-slate-50 rounded-[2.5rem] p-8 mb-8 text-left border border-slate-100 flex flex-col items-center">
+                        <h3 class="text-[1.1rem] font-black text-slate-400 mb-6 uppercase self-start">Identity Check</h3>
+                        
+                        <label class="block text-[1rem] font-bold text-slate-500 mb-2 self-start">Transaction PIN</label>
+                        <input type="password" placeholder="••••••" class="w-full p-5 rounded-2xl border-2 border-slate-200 focus:border-blue-600 outline-none mb-8 font-mono text-center tracking-[1.2rem] text-[1.6rem]">
+                        
+                        <!-- Centered Face Icon -->
+                        <div class="face-verify-container" id="faceTrigger" onclick="simulateSuccess()">
+                            <div class="face-pulse"></div>
+                            <svg width="4.5rem" height="4.5rem" viewBox="0 0 24 24" fill="none" stroke="#0054A6" stroke-width="2"><path d="M7 3H5a2 2 0 0 0-2 2v2M17 3h2a2 2 0 0 1 2 2v2M7 21H5a2 2 0 0 1-2-2v-2M17 21h2a2 2 0 0 0 2-2v-2"/><circle cx="12" cy="11" r="3"/><path d="M8 15h8"/></svg>
+                        </div>
+                        <p class="text-center text-[1rem] font-bold text-blue-600 uppercase mt-2">Tap to scan Face</p>
+                    </div>
+
+                    <button id="finalConfirmBtn" class="bg-blue-600 text-white w-full py-5 rounded-[2.2rem] font-black text-[1.3rem] uppercase shadow-2xl shadow-blue-100 opacity-50 pointer-events-none">Update Profile</button>
+                </div>
+            </div>
+
+            <!-- Standard Interface -->
+            <div class="status-bar" id="ui-status">
+                <span>12:54</span>
+                <div class="flex gap-1.5 items-center">
+                    <span class="text-[0.95rem] font-black">LTE</span>
+                    <svg width="1.4rem" height="1.4rem" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z"/></svg>
+                    <span>🔋</span>
+                </div>
+            </div>
+
+            <div class="app-header" id="ui-header">
+                <svg width="2.2rem" height="2.2rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                <span class="header-title">Limit</span>
+                <svg viewBox="0 0 24 24" width="2.4rem" height="2.4rem" fill="white"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
+            </div>
+
+            <div class="tabs-container" id="ui-tabs">
+                <div class="tab-item active" id="dailyTab" onclick="toggleTab('daily')">Daily Limit</div>
+                <div class="tab-item" id="monthlyTab" onclick="toggleTab('monthly')">Monthly Limit</div>
+            </div>
+
+            <div class="profile-hero" id="ui-profile">
+                <div class="current-profile-pill">
+                    SILVER <span class="badge">Current</span>
+                </div>
+            </div>
+
+            <div class="scroll-content">
+                <div class="table-head" id="ui-table-head">
+                    <div style="width: 40%;">Channel</div>
+                    <div class="flex justify-between" style="width: 60%;">
+                        <span class="text-right w-[48%]">Count</span>
+                        <span class="text-right w-[48%]">Amount</span>
+                    </div>
+                </div>
+                <div id="limitList"></div>
+
+                <div class="upgrade-cta" id="ui-cta" onclick="toggleCatalog(true)">
+                    <p class="text-[1.3rem] font-black text-slate-800">Compare Limit Profiles</p>
+                    <p class="text-[1.1rem] font-semibold text-slate-400">Upgrade or downgrade instantly.</p>
+                    <div class="upgrade-btn">Explore Catalog <svg width="1.3rem" height="1.3rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.5"><path d="m9 18 6-6-6-6"/></svg></div>
+                </div>
+            </div>
+
+            <nav class="bottom-nav" id="ui-nav">
+                <div class="nav-item active"><svg width="2.4rem" height="2.4rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-label">Home</span></div>
+                <div class="nav-item"><svg width="2.4rem" height="2.4rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-label">Account</span></div>
+                <div class="nav-item"><svg width="2.4rem" height="2.4rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 3 4 4-4 4"/><path d="M20 7H4a2 2 0 0 0-2 2v10"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16a2 2 0 0 0 2-2V5"/></svg><span class="nav-label">Transfer</span></div>
+                <div class="nav-item"><svg width="2.4rem" height="2.4rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span class="nav-label">Cards</span></div>
+                <div class="nav-item"><svg width="2.4rem" height="2.4rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg><span class="nav-label">More</span></div>
+            </nav>
+        </div>
+
+        <!-- Footer Credits -->
+        <div class="canvas-footer">
+            <p class="name">Mohammad Mashud Iqbal</p>
+            <p>Intern, Transformation Office</p>
+            <p style="margin-top: 1rem; font-weight: 700; color: #475569;">Supervisor: Mr. Ataur Rahman Ratan</p>
+            <p>SAVP, IT Division</p>
+        </div>
+
+    </div>
+
+    <script>
+        const profileInfo = {
+            'LIMITED': { dCount: 5, dAmt: 5000, mCount: 20, mAmt: 20000, rank: 1 },
+            'SILVER': { dCount: 5, dAmt: 25000, mCount: 20, mAmt: 200000, rank: 2 },
+            'GOLD': { dCount: 10, dAmt: 200000, mCount: 50, mAmt: 1000000, rank: 3 },
+            'PLATINUM': { dCount: 15, dAmt: 500000, mCount: 50, mAmt: 1500000, rank: 4 },
+            'VIP': { dCount: 20, dAmt: 1000000, mCount: 100, mAmt: 5000000, rank: 5 }
+        };
+
+        const channels = ["Own Account", "EFTN Transfer", "IBFT (NPSB)", "bKash Wallet", "Nagad Wallet", "TOPUP", "Utility Bills"];
+        let currentView = 'daily';
+        let activeUI = 'main';
+
+        function init() {
+            renderLimits();
+            updateLabels();
+        }
+
+        function toggleCatalog(show) {
+            const overlay = document.getElementById('overlay');
+            const sheet = document.getElementById('bottomSheet');
+            activeUI = show ? 'catalog' : 'main';
+            if (show) { overlay.classList.add('show'); sheet.classList.add('show'); renderCatalog(); }
+            else { overlay.classList.remove('show'); sheet.classList.remove('show'); }
+            updateLabels();
+        }
+
+        function toggleTab(type) {
+            currentView = type;
+            document.getElementById('dailyTab').classList.toggle('active', type === 'daily');
+            document.getElementById('monthlyTab').classList.toggle('active', type === 'monthly');
+            renderLimits();
+            if (document.getElementById('bottomSheet').classList.contains('show')) renderCatalog();
+        }
+
+        function toggleVerify(show, tier = '') {
+            const page = document.getElementById('verifyPage');
+            activeUI = show ? 'verify' : 'main';
+            if (show) {
+                document.getElementById('targetProfileTitle').innerText = `${tier}`;
+                page.classList.add('show');
+                toggleCatalog(false);
+            } else { page.classList.remove('show'); }
+            updateLabels();
+        }
+
+        function simulateSuccess() {
+            const btn = document.getElementById('finalConfirmBtn');
+            const trigger = document.getElementById('faceTrigger');
+            trigger.innerHTML = '<svg width="4rem" height="4rem" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg>';
+            btn.classList.remove('opacity-50', 'pointer-events-none');
+            btn.innerHTML = 'Update Successful';
+            btn.classList.add('bg-emerald-600');
+            setTimeout(() => toggleVerify(false), 1500);
+        }
+
+        function renderLimits() {
+            const list = document.getElementById('limitList');
+            const silver = profileInfo['SILVER'];
+            const limitCount = currentView === 'daily' ? silver.dCount : silver.mCount;
+            const limitAmt = currentView === 'daily' ? silver.dAmt : silver.mAmt;
+
+            list.innerHTML = channels.map((ch, i) => {
+                const usedAmt = currentView === 'daily' ? 8450 - (i * 400) : 52100 - (i * 1500);
+                return `
+                <div class="row-item">
+                    <div class="channel-info"><span class="channel-name">${ch}</span></div>
+                    <div class="limit-values">
+                        <div class="val-group"><span class="val-main">${currentView === 'daily' ? 2 : 8}</span><div class="divider"></div><span class="val-sub">${limitCount} times</span></div>
+                        <div class="val-group"><span class="val-main">৳${usedAmt.toLocaleString('en-IN')}</span><div class="divider"></div><span class="val-sub">৳${limitAmt.toLocaleString('en-IN')}</span></div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderCatalog() {
+            const container = document.getElementById('catalog-list');
+            container.innerHTML = Object.keys(profileInfo).map(tier => {
+                const info = profileInfo[tier];
+                const isCurrent = tier === 'SILVER';
+                return `
+                    <div class="tier-item ${isCurrent ? 'current' : ''}">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-[1.5rem] font-black text-slate-800">${tier} PROFILE</h3>
+                            ${isCurrent ? '<span class="bg-blue-600 text-white text-[0.85rem] px-2.5 py-1 rounded font-black uppercase">Current</span>' : ''}
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-100 p-4 mb-4">
+                            <div class="details-grid"><div class="details-header">Channel</div><div class="details-header text-center">Daily</div><div class="details-header text-right">Monthly</div></div>
+                            ${channels.slice(0, 4).map(ch => `<div class="details-grid"><div class="details-row truncate">${ch}</div><div class="details-row text-center text-blue-600">৳${(info.dAmt/1000)}k</div><div class="details-row text-right">৳${(info.mAmt/1000)}k</div></div>`).join('')}
+                        </div>
+                        ${!isCurrent ? `<button onclick="toggleVerify(true, '${tier}')" class="w-full py-4 bg-blue-600 text-white text-[1.1rem] font-black uppercase rounded-2xl shadow-xl">Select Profile</button>` : ''}
+                    </div>`;
+            }).join('');
+        }
+
+        function updateLabels() {
+            const layer = document.getElementById('labelsLayer');
+            layer.innerHTML = '';
+            let meta = [];
+
+            if (activeUI === 'main') {
+                meta = [
+                    { t: '12%', l: 'calc(50% - 46rem)', n: '01', head: 'Period Toggles', desc: 'Allows filtering between single-day usage and cumulative 30-day usage metrics.' },
+                    { t: '18%', l: 'calc(50% + 24rem)', n: '02', head: 'Visual Tier Badge', desc: 'Identifies the currently assigned global transaction limit profile for the user.' },
+                    { t: '38%', l: 'calc(50% - 46rem)', n: '03', head: 'Usage Analysis', desc: 'Highlights current consumption (blue) against the total permissible threshold (gray).' },
+                    { t: '65%', l: 'calc(50% + 24rem)', n: '04', head: 'Limit Management', desc: 'Entry point for self-service profile updates and comprehensive plan comparison.' }
+                ];
+            } else if (activeUI === 'catalog') {
+                meta = [
+                    { t: '35%', l: 'calc(50% - 46rem)', n: '05', head: 'Profile Matrix', desc: 'Compare limits across all supported channels for different membership tiers.' },
+                    { t: '60%', l: 'calc(50% + 24rem)', n: '06', head: 'Instant Selection', desc: 'Allows user to request a change in transaction power based on current needs.' }
+                ];
+            } else if (activeUI === 'verify') {
+                meta = [
+                    { t: '15%', l: 'calc(50% - 46rem)', n: '08', head: 'Transition Map', desc: 'Summary of the requested change showing current tier vs. the target profile power.' },
+                    { t: '48%', l: 'calc(50% - 46rem)', n: '07', head: 'Centered Biometrics', desc: 'Primary authentication layer requiring a high-fidelity biometric scan to authorize the change.' },
+                    { t: '55%', l: 'calc(50% + 24rem)', n: '09', head: 'PIN Security', desc: 'Secondary authentication factor requiring the 6-digit transaction password.' }
+                ];
+            }
+
+            layer.innerHTML = meta.map(i => `
+                <div class="annotation" style="top: ${i.t}; left: ${i.l}">
+                    ${i.l.includes('-') ? `
+                        <div class="annotation-content"><b>${i.head}</b><p>${i.desc}</p></div>
+                        <div class="annotation-line" style="width: 14rem"><div class="absolute -right-1 top-1/2 -translate-y-1/2 w-3 h-3 bg-blue-600 rounded-full"></div></div>
+                        <div class="annotation-marker">${i.n}</div>
+                    ` : `
+                        <div class="annotation-marker">${i.n}</div>
+                        <div class="annotation-line" style="width: 14rem"><div class="absolute -left-1 top-1/2 -translate-y-1/2 w-3 h-3 bg-blue-600 rounded-full"></div></div>
+                        <div class="annotation-content"><b>${i.head}</b><p>${i.desc}</p></div>
+                    `}
+                </div>
+            `).join('');
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
